@@ -14,6 +14,13 @@ There are 5 types of mine available right now: iron, copper, gold, coal, sulfur.
 
 Each mine has 3 recipes: mooring rope, dynamite, and mining charge. These recipes are progressively more efficient at their job. They are also of course progressively more expensive. They are scaled such that (for example) a simple dynamite iron mining operation at AU0 will likely lose you money over time. Due to that, "vertical integration" is required to properly profit off of most of the mines (except for gold). You have to be strategic in your use of the mining recipes, they are intentionally less efficient than mining by hand.
 
+The iron mine has a longer ladder of 4 recipes, so iron mining starts paying off earlier and keeps scaling with better tools:
+
+* **Iron Smacking** - a stone pickaxe and a lot of labor, for a slow trickle of solid iron ore. Available from Mining 1.
+* **Iron Blasting** - an iron pickaxe, mooring rope, and dynamite, for crushed iron ore plus crushed sandstone.
+* **Improved Iron Blasting** - the same, with a steel pickaxe, for more ore that comes out solid rather than crushed, and less sandstone.
+* **Iron Boring** - a mining charge, for double the crushed iron ore of Iron Blasting and no waste rock.
+
 ### Quarries
 
 Quarries are objects that can infinitely harvest a particular type of stone. Unlock mines, quarries produce 1 type of stone so there isn't any waste rock. Qaurries can be created with mortared stone, so they are available on day 1 ~ day 2.
