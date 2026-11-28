@@ -7,6 +7,37 @@ namespace MinesQuarries
     using Eco.Mods.TechTree;
     using Eco.Shared.Localization;
 
+    [RequiresSkill(typeof(MiningSkill), 1)]
+    public partial class IronOreSmacking : RecipeFamily
+    {
+        public IronOreSmacking()
+        {
+            Recipe recipe = new();
+            LocString displayName = Localizer.DoStr("Iron Smacking");
+            recipe.Init(
+                name: this.GetType().Name,
+                displayName: displayName,
+                ingredients: new List<IngredientElement>
+                {
+                    new(typeof(StonePickaxeItem), 1, staticIngredient: true),
+                },
+                items: new List<CraftingElement>
+                {
+                    new CraftingElement<IronOreItem>(50),
+                }
+            );
+            this.Recipes = new List<Recipe> { recipe };
+            this.LaborInCalories = this.CreateLaborInCaloriesValue(8000, typeof(MiningSkill));
+            this.CraftMinutes = CreateCraftTimeValue(
+                beneficiary: typeof(IronOreSmacking),
+                start: 30,
+                skillType: typeof(MiningSkill)
+            );
+            this.Initialize(displayText: displayName, recipeType: typeof(IronOreSmacking));
+            CraftingComponent.AddRecipe(tableType: typeof(IronMineObject), recipeFamily: this);
+        }
+    }
+
     [RequiresSkill(typeof(MiningSkill), 6)]
     public partial class IronOreBlasting : RecipeFamily
     {
@@ -42,6 +73,40 @@ namespace MinesQuarries
     }
 
     [RequiresSkill(typeof(MiningSkill), 7)]
+    public partial class ImprovedIronOreBlasting : RecipeFamily
+    {
+        public ImprovedIronOreBlasting()
+        {
+            Recipe recipe = new();
+            LocString displayName = Localizer.DoStr("Improved Iron Blasting");
+            recipe.Init(
+                name: this.GetType().Name,
+                displayName: displayName,
+                ingredients: new List<IngredientElement>
+                {
+                    new(typeof(SteelPickaxeItem), 1, staticIngredient: true),
+                    new(typeof(HempMooringRopeItem), 1, typeof(MiningSkill)),
+                    new(typeof(DynamiteItem), 1, typeof(MiningSkill)),
+                },
+                items: new List<CraftingElement>
+                {
+                    new CraftingElement<IronOreItem>(75),
+                    new CraftingElement<CrushedSandstoneItem>(30),
+                }
+            );
+            this.Recipes = new List<Recipe> { recipe };
+            this.LaborInCalories = this.CreateLaborInCaloriesValue(4000, typeof(MiningSkill));
+            this.CraftMinutes = CreateCraftTimeValue(
+                beneficiary: typeof(ImprovedIronOreBlasting),
+                start: 4,
+                skillType: typeof(MiningSkill)
+            );
+            this.Initialize(displayText: displayName, recipeType: typeof(ImprovedIronOreBlasting));
+            CraftingComponent.AddRecipe(tableType: typeof(IronMineObject), recipeFamily: this);
+        }
+    }
+
+    [RequiresSkill(typeof(MiningSkill), 7)]
     public partial class IronOreBoring : RecipeFamily
     {
         public IronOreBoring()
@@ -57,7 +122,7 @@ namespace MinesQuarries
                 },
                 items: new List<CraftingElement>
                 {
-                    new CraftingElement<CrushedIronOreItem>(60),
+                    new CraftingElement<CrushedIronOreItem>(120),
                 }
             );
             this.Recipes = new List<Recipe> { recipe };
