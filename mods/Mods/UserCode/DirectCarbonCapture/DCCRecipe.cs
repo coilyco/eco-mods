@@ -9,14 +9,14 @@ namespace DirectCarbonCapture
     using Eco.Shared.Localization;
 
     [RequiresSkill(typeof(BiochemistSkill), 1)]
-    public partial class CarbonFilterRecipe : RecipeFamily
+    public partial class AirCaptureCartridgeRecipe : RecipeFamily
     {
-        public CarbonFilterRecipe()
+        public AirCaptureCartridgeRecipe()
         {
             Recipe recipe = new();
             recipe.Init(
-                name: "Carbon Filter",
-                displayName: Localizer.DoStr("Carbon Filter"),
+                name: "Air Capture Cartridge",
+                displayName: Localizer.DoStr("Air Capture Cartridge"),
                 ingredients: new List<IngredientElement>
                 {
                     new(
@@ -38,20 +38,20 @@ namespace DirectCarbonCapture
                         typeof(BiochemistLavishResourcesTalent)
                     ),
                 },
-                items: new List<CraftingElement> { new CraftingElement<CarbonFilterItem>() }
+                items: new List<CraftingElement> { new CraftingElement<AirCaptureCartridgeItem>() }
             );
             this.Recipes = new List<Recipe> { recipe };
             this.ExperienceOnCraft = 1;
             this.LaborInCalories = this.CreateLaborInCaloriesValue(20, typeof(BiochemistSkill));
             this.CraftMinutes = CreateCraftTimeValue(
-                beneficiary: typeof(CarbonFilterRecipe),
+                beneficiary: typeof(AirCaptureCartridgeRecipe),
                 start: 1,
                 skillType: typeof(BiochemistSkill),
                 typeof(BiochemistParallelSpeedTalent)
             );
             this.Initialize(
-                displayText: Localizer.DoStr("Carbon Filter"),
-                recipeType: typeof(CarbonFilterRecipe)
+                displayText: Localizer.DoStr("Air Capture Cartridge"),
+                recipeType: typeof(AirCaptureCartridgeRecipe)
             );
             CraftingComponent.AddRecipe(
                 tableType: typeof(ChemicalLaboratoryObject),

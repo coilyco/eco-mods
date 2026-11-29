@@ -59,16 +59,16 @@ namespace DirectCarbonCapture
 
     [Serialized]
     [Weight(1)]
-    [LocDisplayName("Carbon Filter")]
+    [LocDisplayName("Air Capture Cartridge")]
     [LocDescription(
-        "Carbon filters are used to remove carbon dioxide (CO2) from the air. They are used in direct air capture systems."
+        "A sorbent cartridge that binds carbon dioxide (CO2) pulled from the air. It is the fuel a Direct Air Capture Fan burns."
     )]
     [Fuel(1000000)]
     [Tag("Filter")]
     [RepairRequiresSkill(typeof(BiochemistSkill), 1)]
-    public partial class CarbonFilterItem : Item
+    public partial class AirCaptureCartridgeItem : Item
     {
-        public override LocString DisplayNamePlural => Localizer.DoStr("Carbon Filters");
+        public override LocString DisplayNamePlural => Localizer.DoStr("Air Capture Cartridges");
     }
 
     [Serialized]
