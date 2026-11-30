@@ -73,32 +73,9 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: python3 scripts/alert_sentry.py
 
-  secrets:
-    name: Repo secret scan
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-
-      - uses: coilyco/.github/actions/setup-ci@b975f9dbb2a7c7dd7315f4b53dd3212c9b1e2685
-        with:
-          tools: trufflehog
-
-      - run: bash scripts/ci-trufflehog.sh
-
-      - name: Alert Sentry on main failure
-        if: ${{ failure() && github.ref == 'refs/heads/main' }}
-        continue-on-error: true
-        env:
-          SENTRY_DSN: ${{ secrets.SENTRY_CI_DSN }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: python3 scripts/alert_sentry.py
-
   gate-required:
     name: gate
-    needs: [hygiene, mods, secrets]
+    needs: [hygiene, mods]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5

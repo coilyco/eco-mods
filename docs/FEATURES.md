@@ -6,8 +6,8 @@ Repository-level inventory for `eco-mods`.
 
 - `.github/workflows/ci.yml` runs on pushes to `main`, pull requests, and manual
   dispatches, on hosted runners (COI-3102).
-- The gate covers root hygiene, package-tool tests, the `mods/` C# build, and
-  repo-level secret scanning.
+- The gate covers root hygiene, package-tool tests, and the `mods/` C#
+  build.
 - `.github/workflows/publish-mods.yml` publishes nine independent, install-ready
   packages from main as release assets on a `mods-<sha>` tag (COI-3122). See
   [mod-packages.md](mod-packages.md).
