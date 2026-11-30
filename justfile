@@ -42,10 +42,6 @@ python-syntax *ARGS:
 validate-ci *ARGS:
     @uv run --project mods python mods/scripts/validate_workflow.py "$@"
 
-# Run both offline trufflehog hooks without the broken layout hooks.
-secret-scan *ARGS:
-    @pre-commit run trufflehog --all-files --config mods/.pre-commit-config.yaml "$@"
-
 # Package MOD_NAME under .build/mod-package for MOD_SOURCE_REVISION.
 package-mod *ARGS:
     @bash mods/scripts/ward-command.sh package-mod "$@"

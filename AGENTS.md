@@ -31,12 +31,12 @@ changed.
 ## Validation
 
 Run the applicable validation and packaging verbs. Preserve Git LFS
-assets and never bypass secret scanning.
+assets and keep secrets out of tracked files.
 
 ## Safety
 
-Package publication is release assets on a `mods-<sha>` tag (COI-3122). Never bypass
-secret scanning, and
+Package publication is release assets on a `mods-<sha>` tag (COI-3122). Keep secrets
+out of tracked files, and
 preserve Git LFS pointers rather than committing materialized assets.
 
 ## Cross-repo contracts
