@@ -1,7 +1,9 @@
 namespace BunWulfBioChemical
 {
+    using System;
     using System.Collections.Generic;
     using Eco.Core.Items;
+    using Eco.Gameplay.Bonuses;
     using Eco.Gameplay.Components;
     using Eco.Gameplay.Items;
     using Eco.Gameplay.Items.Recipes;
@@ -55,14 +57,26 @@ namespace BunWulfBioChemical
     [Weight(1)]
     [Ecopedia("Upgrade Modules", "Specialty Upgrades", createAsSubPage: true)] //_If_EcopediaPage_
     [Tag("Upgrade")]
+    [Tag("SpecialtyModule")]
     public partial class BiochemistUpgradeItem : EfficiencyModule
     {
-        public BiochemistUpgradeItem()
-            : base(
-                ModuleTypes.ResourceEfficiency | ModuleTypes.SpeedEfficiency,
-                0.5f + 0.05f,
-                typeof(BiochemistSkill),
-                0.5f
-            ) { }
+        // Eco 14 specialty-upgrade shape, matching vanilla: the pre-14 constructor gave a 0.5 craft-time factor, -50% against vanilla's -25%.
+        public BiochemistUpgradeItem() : base(ModuleTypes.None, 1f) { }
+
+        public override float MaterialTierBump => 0f;
+
+        public override IEnumerable<Bonus> Bonuses => new[]
+        {
+            new Bonus
+            {
+                Causes = new List<BonusCause> { new CraftBonusCause { Action = BonusAction.ResourceCost, SkillTypes = new HashSet<Type> { typeof(BiochemistSkill) } } },
+                Effects = new List<BonusEffect> { new BonusEffectAdditivePercent { Percent = -0.05f, LowerIsBetter = true } },
+            },
+            new Bonus
+            {
+                Causes = new List<BonusCause> { new CraftBonusCause { Action = BonusAction.CraftTime, SkillTypes = new HashSet<Type> { typeof(BiochemistSkill) } } },
+                Effects = new List<BonusEffect> { new BonusEffectMultiplicative { Value = 0.75f, LowerIsBetter = true } },
+            },
+        };
     }
 }
