@@ -33,3 +33,15 @@ This recipe again uses coal and fat to create nylon. This recipe is based on the
 ### Ethanol
 
 Creates Ethanol from any vegetable. The goal here is to make the Biochemist independent of Cutting Edge Cooking, which is unlocked at a higher tier.
+
+### Nitric Acid
+
+The same inputs and output as Oil Drilling's Nitric Acid, made at the Chemical Laboratory. Servers that keep Biochemist and Oil Drilling apart still get nitric acid this way. The recipe is compost fertilizer, crushed copper ore => nitric acid.
+
+### Plastic Outdoor Furniture
+
+The Plastic Outdoor Chair, Bench, and Table at the same plastic cost and skill levels as Oil Drilling's versions, made at the Chemical Laboratory. The recipe is plastic => chair, bench, or table.
+
+## Biochemist Upgrade
+
+The Biochemist Upgrade matches Eco 14's own specialty upgrades: 5% fewer resources and 25% less craft time on Biochemist recipes.
