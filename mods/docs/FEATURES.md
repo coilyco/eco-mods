@@ -20,7 +20,7 @@ targeting `Eco.ReferenceAssemblies` v0.13.0-beta (Cycle 13).
   commented out, so treat it as dormant.
 - **EcoNil** - a **Cloud Seeder** and **Dehydrator** reading and adjusting soil moisture and rainfall
   within a radius, on an hourly tick, and a **Soil Desalinator** that lowers the salt layers within a radius
-  while powered and fed Salt Filter Cartridges (no Unity model or recipe yet, COI-4372).
+  while powered and fed Salt Filter Cartridges (no Unity model yet, COI-4372).
 - **MinesQuarries** - infinite-but-expensive extraction built around vertical integration,
   profit-negative without downstream processing. Five ore mines run to exhaustion, four quarries need a
   matching cliff face, three pit types remain specced but unbuilt.
