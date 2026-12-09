@@ -65,23 +65,19 @@ namespace DirectCarbonCapture
 
             WorldLayer airPollution = WorldLayerManager.Obj.GetLayer(LayerNames.AirPollutionSpread);
 
-            bool hasAllPositiveLocalPollution = positions.All(pos =>
-                airPollution.GetValue(new LayerPosition(pos.XZ, 1)) > this.targetPollution
-            );
-
-            bool hasAnyNegativeLocalPollution = positions.Any(pos =>
-                airPollution.GetValue(new LayerPosition(pos.XZ, 1)) < -this.targetPollution
-            );
-
-            bool pollutionShouldLower =
-                hasAllPositiveLocalPollution && !hasAnyNegativeLocalPollution;
-
-            if (pollutionShouldLower)
+            // Clamp every cell above the target, so a plume over part of the square is cleared too.
+            bool lowered = false;
+            foreach (Vector3i pos in positions)
             {
-                foreach (Vector3i pos in positions)
+                if (airPollution.EntryWorldPos(pos.XZ) > this.targetPollution)
                 {
                     airPollution.SetAtWorldPos(pos.XZ, this.targetPollution);
+                    lowered = true;
                 }
+            }
+
+            if (lowered)
+            {
                 airPollution.Modify();
             }
 
