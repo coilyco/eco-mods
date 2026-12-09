@@ -51,7 +51,7 @@ namespace DirectCarbonCapture
                 return;
             }
 
-            if (!this.Enabled)
+            if (!this.Parent.Operating)
             {
                 return;
             }
@@ -95,7 +95,7 @@ namespace DirectCarbonCapture
                 return;
             }
 
-            if (!this.Enabled)
+            if (!this.Parent.Operating)
             {
                 return;
             }
