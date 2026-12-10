@@ -18,7 +18,7 @@ The iron mine has a longer ladder of 4 recipes, so iron mining starts paying off
 
 * **Iron Smacking** - a stone pickaxe and a lot of labor, for a slow trickle of solid iron ore. Available from Mining 1.
 * **Iron Blasting** - an iron pickaxe, mooring rope, and dynamite, for crushed iron ore plus crushed sandstone.
-* **Improved Iron Blasting** - the same, with a steel pickaxe, for more ore that comes out solid rather than crushed, and less sandstone.
+* **Improved Iron Blasting** - the same, with a steel pickaxe, for 90 crushed iron ore and 30 crushed sandstone: more ore and less sandstone than Iron Blasting.
 * **Iron Boring** - a mining charge, for double the crushed iron ore of Iron Blasting and no waste rock.
 
 ### Quarries
