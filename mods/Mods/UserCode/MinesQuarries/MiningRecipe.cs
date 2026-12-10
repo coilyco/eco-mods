@@ -90,7 +90,7 @@ namespace MinesQuarries
                 },
                 items: new List<CraftingElement>
                 {
-                    new CraftingElement<IronOreItem>(75),
+                    new CraftingElement<CrushedIronOreItem>(90),
                     new CraftingElement<CrushedSandstoneItem>(30),
                 }
             );
