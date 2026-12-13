@@ -26,6 +26,7 @@ namespace DirectCarbonCapture
     )]
     [IconGroup("World Object Minimap")]
     [AirPollution(-1)]
+    [Eco.Gameplay.Items.SalvageCost(typeof(Eco.Mods.TechTree.BioResidue), 0.4f, typeof(Eco.Mods.TechTree.CopperScrap), 0.8f, typeof(Eco.Mods.TechTree.GoldScrap), 0.4f, typeof(Eco.Mods.TechTree.IronScrap), 21f)]
     public partial class DirectCarbonCaptureItem
         : WorldObjectItem<DirectCarbonCaptureObject>,
             IPersistentData
@@ -66,6 +67,7 @@ namespace DirectCarbonCapture
     [Fuel(1000000)]
     [Tag("Filter")]
     [RepairRequiresSkill(typeof(BiochemistSkill), 1)]
+    [Eco.Gameplay.Items.SalvageCost(typeof(Eco.Mods.TechTree.WoodScrap), 2f, typeof(Eco.Mods.TechTree.PlasticScrap), 10f)]
     public partial class AirCaptureCartridgeItem : Item
     {
         public override LocString DisplayNamePlural => Localizer.DoStr("Air Capture Cartridges");

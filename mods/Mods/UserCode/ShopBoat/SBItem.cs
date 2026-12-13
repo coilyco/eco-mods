@@ -15,6 +15,7 @@ namespace ShopBoat
     [LocDescription("A floating market stall for bringing your goods to the people.")]
     [IconGroup("World Object Minimap")]
     [WaterPlaceable]
+    [Eco.Gameplay.Items.SalvageCost(typeof(Eco.Mods.TechTree.WoodScrap), 10f, typeof(Eco.Mods.TechTree.IronScrap), 4f, typeof(Eco.Mods.TechTree.BioResidue), 1f, typeof(Eco.Mods.TechTree.Textiles), 1f)]
     public partial class ShopBoatItem : WorldObjectItem<ShopBoatObject>, IPersistentData
     {
         public float InteractDistance => DefaultInteractDistance.WaterPlacement;

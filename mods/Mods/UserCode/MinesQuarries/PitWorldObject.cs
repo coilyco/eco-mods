@@ -206,6 +206,7 @@ namespace MinesQuarries
     [LocDescription(
         "For the extraction of Dirt. Must be placed on a Dirt deposit. Doesn't exhaust the deposit."
     )]
+    [Eco.Gameplay.Items.SalvageCost(typeof(Eco.Mods.TechTree.WoodScrap), 2.4f)]
     public partial class DirtPitItem : WorldObjectItem<DirtPitObject>
     {
         protected override OccupancyContext GetOccupancyContext =>
@@ -235,6 +236,7 @@ namespace MinesQuarries
     [LocDescription(
         "For the extraction of Sand. Must be placed on a Sand deposit. Doesn't exhaust the deposit."
     )]
+    [Eco.Gameplay.Items.SalvageCost(typeof(Eco.Mods.TechTree.WoodScrap), 3f, typeof(Eco.Mods.TechTree.IronScrap), 4f, typeof(Eco.Mods.TechTree.BioResidue), 1f)]
     public partial class SandPitItem : WorldObjectItem<SandPitObject>
     {
         protected override OccupancyContext GetOccupancyContext =>
@@ -264,6 +266,7 @@ namespace MinesQuarries
     [LocDescription(
         "For the extraction of Clay. Must be placed on a Clay deposit. Doesn't exhaust the deposit."
     )]
+    [Eco.Gameplay.Items.SalvageCost(typeof(Eco.Mods.TechTree.WoodScrap), 3f, typeof(Eco.Mods.TechTree.IronScrap), 4f, typeof(Eco.Mods.TechTree.BioResidue), 1f)]
     public partial class ClayPitItem : WorldObjectItem<ClayPitObject>
     {
         protected override OccupancyContext GetOccupancyContext =>

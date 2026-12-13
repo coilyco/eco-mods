@@ -58,6 +58,7 @@ namespace BunWulfBioChemical
     [Ecopedia("Upgrade Modules", "Specialty Upgrades", createAsSubPage: true)] //_If_EcopediaPage_
     [Tag("Upgrade")]
     [Tag("SpecialtyModule")]
+    [Eco.Gameplay.Items.SalvageCost(typeof(Eco.Mods.TechTree.Trash), 1f)]
     public partial class BiochemistUpgradeItem : EfficiencyModule
     {
         // Eco 14 specialty-upgrade shape, matching vanilla: the pre-14 constructor gave a 0.5 craft-time factor, -50% against vanilla's -25%.
