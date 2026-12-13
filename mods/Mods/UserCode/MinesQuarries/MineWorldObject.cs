@@ -71,6 +71,7 @@ namespace MinesQuarries
     [LocDescription(
         "For the extraction of iron ore. Must be placed above an iron deposit. Produces waste rock and pollution. Doesn't exhaust the deposit."
     )]
+    [Eco.Gameplay.Items.SalvageCost(typeof(Eco.Mods.TechTree.WoodScrap), 2.2f, typeof(Eco.Mods.TechTree.IronScrap), 12f, typeof(Eco.Mods.TechTree.BioResidue), 1.4f, typeof(Eco.Mods.TechTree.CopperScrap), 4f)]
     public partial class IronMineItem : WorldObjectItem<IronMineObject>
     {
         protected override OccupancyContext GetOccupancyContext =>
@@ -96,6 +97,7 @@ namespace MinesQuarries
     [LocDescription(
         "For the extraction of copper ore. Must be placed above a copper deposit. Produces waste rock and pollution. Doesn't exhaust the deposit."
     )]
+    [Eco.Gameplay.Items.SalvageCost(typeof(Eco.Mods.TechTree.WoodScrap), 2.2f, typeof(Eco.Mods.TechTree.IronScrap), 12f, typeof(Eco.Mods.TechTree.BioResidue), 1.4f, typeof(Eco.Mods.TechTree.CopperScrap), 4f)]
     public partial class CopperMineItem : WorldObjectItem<CopperMineObject>
     {
         protected override OccupancyContext GetOccupancyContext =>
@@ -121,6 +123,7 @@ namespace MinesQuarries
     [LocDescription(
         "For the extraction of gold ore. Must be placed above a gold deposit. Produces waste rock and pollution. Doesn't exhaust the deposit."
     )]
+    [Eco.Gameplay.Items.SalvageCost(typeof(Eco.Mods.TechTree.WoodScrap), 2.2f, typeof(Eco.Mods.TechTree.IronScrap), 12f, typeof(Eco.Mods.TechTree.BioResidue), 1.4f, typeof(Eco.Mods.TechTree.CopperScrap), 4f)]
     public partial class GoldMineItem : WorldObjectItem<GoldMineObject>
     {
         protected override OccupancyContext GetOccupancyContext =>
@@ -146,6 +149,7 @@ namespace MinesQuarries
     [LocDescription(
         "For the extraction of coal. Must be placed above a coal deposit. Produces waste rock and pollution. Doesn't exhaust the deposit."
     )]
+    [Eco.Gameplay.Items.SalvageCost(typeof(Eco.Mods.TechTree.WoodScrap), 2.2f, typeof(Eco.Mods.TechTree.IronScrap), 12f, typeof(Eco.Mods.TechTree.BioResidue), 1.4f, typeof(Eco.Mods.TechTree.CopperScrap), 4f)]
     public partial class CoalMineItem : WorldObjectItem<CoalMineObject>
     {
         protected override OccupancyContext GetOccupancyContext =>
@@ -171,6 +175,7 @@ namespace MinesQuarries
     [LocDescription(
         "For the extraction of sulfur. Must be placed above a sulfur deposit. Produces waste rock and pollution. Doesn't exhaust the deposit."
     )]
+    [Eco.Gameplay.Items.SalvageCost(typeof(Eco.Mods.TechTree.WoodScrap), 2.2f, typeof(Eco.Mods.TechTree.IronScrap), 12f, typeof(Eco.Mods.TechTree.BioResidue), 1.4f, typeof(Eco.Mods.TechTree.CopperScrap), 4f)]
     public partial class SulfurMineItem : WorldObjectItem<SulfurMineObject>
     {
         protected override OccupancyContext GetOccupancyContext =>

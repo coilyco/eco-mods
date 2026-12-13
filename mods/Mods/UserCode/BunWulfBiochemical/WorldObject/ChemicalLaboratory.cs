@@ -88,6 +88,7 @@ namespace BunWulfBioChemical
     [AllowPluginModules(
         ItemTypes = new[] { typeof(BiochemistUpgradeItem), typeof(ModernUpgradeItem) }
     )] //noloc
+    [Eco.Gameplay.Items.SalvageCost(typeof(Eco.Mods.TechTree.IronScrap), 4.4f, typeof(Eco.Mods.TechTree.GlassScrap), 7.5f, typeof(Eco.Mods.TechTree.BioResidue), 0.4f, typeof(Eco.Mods.TechTree.WoodScrap), 1.2f)]
     public partial class ChemicalLaboratoryItem
         : WorldObjectItem<ChemicalLaboratoryObject>,
             IPersistentData

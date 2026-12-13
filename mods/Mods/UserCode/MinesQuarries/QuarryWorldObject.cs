@@ -94,6 +94,7 @@ namespace MinesQuarries
     [LocDescription(
         "For the extraction of sandstone. Must be placed on a sandstone deposit. Doesn't exhaust the deposit."
     )]
+    [Eco.Gameplay.Items.SalvageCost(typeof(Eco.Mods.TechTree.WoodScrap), 1f, typeof(Eco.Mods.TechTree.IronScrap), 4f, typeof(Eco.Mods.TechTree.BioResidue), 1f, typeof(Eco.Mods.TechTree.StoneRubble), 100f)]
     public partial class SandstoneQuarryItem : WorldObjectItem<SandstoneQuarryObject>
     {
         protected override OccupancyContext GetOccupancyContext =>
@@ -121,6 +122,7 @@ namespace MinesQuarries
     [LocDescription(
         "For the extraction of limestone. Must be placed on a limestone deposit. Doesn't exhaust the deposit."
     )]
+    [Eco.Gameplay.Items.SalvageCost(typeof(Eco.Mods.TechTree.WoodScrap), 1f, typeof(Eco.Mods.TechTree.IronScrap), 4f, typeof(Eco.Mods.TechTree.BioResidue), 1f, typeof(Eco.Mods.TechTree.StoneRubble), 100f)]
     public partial class LimestoneQuarryItem : WorldObjectItem<LimestoneQuarryObject>
     {
         protected override OccupancyContext GetOccupancyContext =>
@@ -148,6 +150,7 @@ namespace MinesQuarries
     [LocDescription(
         "For the extraction of granite. Must be placed on a granite deposit. Doesn't exhaust the deposit."
     )]
+    [Eco.Gameplay.Items.SalvageCost(typeof(Eco.Mods.TechTree.WoodScrap), 1f, typeof(Eco.Mods.TechTree.IronScrap), 4f, typeof(Eco.Mods.TechTree.BioResidue), 1f, typeof(Eco.Mods.TechTree.StoneRubble), 100f)]
     public partial class GraniteQuarryItem : WorldObjectItem<GraniteQuarryObject>
     {
         protected override OccupancyContext GetOccupancyContext =>
@@ -175,6 +178,7 @@ namespace MinesQuarries
     [LocDescription(
         "For the extraction of shale. Must be placed on a shale deposit. Doesn't exhaust the deposit."
     )]
+    [Eco.Gameplay.Items.SalvageCost(typeof(Eco.Mods.TechTree.WoodScrap), 1f, typeof(Eco.Mods.TechTree.IronScrap), 4f, typeof(Eco.Mods.TechTree.BioResidue), 1f, typeof(Eco.Mods.TechTree.StoneRubble), 100f)]
     public partial class ShaleQuarryItem : WorldObjectItem<ShaleQuarryObject>
     {
         protected override OccupancyContext GetOccupancyContext =>

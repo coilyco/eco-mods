@@ -24,6 +24,7 @@ namespace BunWulfHardwareCo
     [Category("Tool")]
     [Tag("Tool")]
     [Ecopedia("Items", "Tools", createAsSubPage: true)]
+    [Eco.Gameplay.Items.SalvageCost(typeof(Eco.Mods.TechTree.WoodScrap), 1f, typeof(Eco.Mods.TechTree.IronScrap), 4f, typeof(Eco.Mods.TechTree.BioResidue), 1f)]
     public partial class Sledgehammer : BuildingToolItem
     {
         private static IDynamicValue caloriesBurn = new MultiDynamicValue(
