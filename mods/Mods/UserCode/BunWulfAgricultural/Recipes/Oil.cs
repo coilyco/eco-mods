@@ -7,7 +7,7 @@ namespace BunWulfAgricultural
     using Eco.Mods.TechTree;
     using Eco.Shared.Localization;
 
-    // 2 Tallow                   => 2 Oil item
+    // 1 Tallow                   => 2 Oil item
     // 1 Oil tag + 1 Flaxseed Oil => 2 Flaxseed Oil
     // 1 Flaxseed Oil + 1 Oil     => 2 Oil
 
@@ -23,7 +23,7 @@ namespace BunWulfAgricultural
                 displayName: Localizer.DoStr(name),
                 ingredients: new List<IngredientElement>
                 {
-                    new(typeof(TallowItem), 2, staticIngredient: true),
+                    new(typeof(TallowItem), 1, staticIngredient: true),
                 },
                 items: new List<CraftingElement> { new CraftingElement<OilItem>(2) }
             );
