@@ -383,7 +383,7 @@ namespace MinesQuarries
                 },
                 items: new List<CraftingElement>
                 {
-                    new CraftingElement<CrushedSulfurItem>(69),
+                    new CraftingElement<CrushedSulfurItem>(70),
                 }
             );
             this.Recipes = new List<Recipe> { recipe };
