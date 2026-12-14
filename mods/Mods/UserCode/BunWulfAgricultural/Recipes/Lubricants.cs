@@ -18,7 +18,7 @@ namespace BunWulfAgricultural
                 displayName: Localizer.DoStr("Grease from Fat"),
                 ingredients: new List<IngredientElement>
                 {
-                    new("Fat", 2, typeof(ButcherySkill)),
+                    new("Fat", 3, typeof(ButcherySkill)),
                 },
                 items: new List<CraftingElement> { new CraftingElement<LubricantItem>(4) }
             );
@@ -49,7 +49,7 @@ namespace BunWulfAgricultural
                 displayName: Localizer.DoStr("Grease from Oil"),
                 ingredients: new List<IngredientElement>
                 {
-                    new("Oil", 2, typeof(ButcherySkill)),
+                    new("Oil", 3, typeof(ButcherySkill)),
                 },
                 items: new List<CraftingElement> { new CraftingElement<LubricantItem>(4) }
             );
