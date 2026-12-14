@@ -68,6 +68,38 @@ namespace MinesQuarries
         }
     }
 
+    // COI-4694: sand and clay pits work from a wooden shovel at a tenth of the iron rate, so they open before blacksmithing.
+    public partial class SandDiggingWooden : RecipeFamily
+    {
+        public SandDiggingWooden()
+        {
+            Recipe recipe = new();
+            LocString displayName = Localizer.DoStr("Sand Digging (Wooden Shovel)");
+            recipe.Init(
+                name: this.GetType().Name,
+                displayName: displayName,
+                ingredients: new List<IngredientElement>
+                {
+                    new(typeof(WoodenShovelItem), 1, staticIngredient: true),
+                },
+                items: new List<CraftingElement> { new CraftingElement<SandItem>(40) }
+            );
+            this.ExperienceOnCraft = 0;
+            this.Recipes = new List<Recipe> { recipe };
+            this.LaborInCalories = this.CreateLaborInCaloriesValue(
+                4000,
+                typeof(SelfImprovementSkill)
+            );
+            this.CraftMinutes = CreateCraftTimeValue(
+                beneficiary: typeof(SandDiggingWooden),
+                start: 4,
+                skillType: typeof(SelfImprovementSkill)
+            );
+            this.Initialize(displayText: displayName, recipeType: typeof(SandDiggingWooden));
+            CraftingComponent.AddRecipe(tableType: typeof(SandPitObject), recipeFamily: this);
+        }
+    }
+
     public partial class ClayDigging : RecipeFamily
     {
         public ClayDigging()
@@ -95,6 +127,37 @@ namespace MinesQuarries
                 skillType: typeof(SelfImprovementSkill)
             );
             this.Initialize(displayText: displayName, recipeType: typeof(ClayDigging));
+            CraftingComponent.AddRecipe(tableType: typeof(ClayPitObject), recipeFamily: this);
+        }
+    }
+
+    public partial class ClayDiggingWooden : RecipeFamily
+    {
+        public ClayDiggingWooden()
+        {
+            Recipe recipe = new();
+            LocString displayName = Localizer.DoStr("Clay Digging (Wooden Shovel)");
+            recipe.Init(
+                name: this.GetType().Name,
+                displayName: displayName,
+                ingredients: new List<IngredientElement>
+                {
+                    new(typeof(WoodenShovelItem), 1, staticIngredient: true),
+                },
+                items: new List<CraftingElement> { new CraftingElement<ClayItem>(40) }
+            );
+            this.ExperienceOnCraft = 0;
+            this.Recipes = new List<Recipe> { recipe };
+            this.LaborInCalories = this.CreateLaborInCaloriesValue(
+                4000,
+                typeof(SelfImprovementSkill)
+            );
+            this.CraftMinutes = CreateCraftTimeValue(
+                beneficiary: typeof(ClayDiggingWooden),
+                start: 4,
+                skillType: typeof(SelfImprovementSkill)
+            );
+            this.Initialize(displayText: displayName, recipeType: typeof(ClayDiggingWooden));
             CraftingComponent.AddRecipe(tableType: typeof(ClayPitObject), recipeFamily: this);
         }
     }

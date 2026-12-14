@@ -45,7 +45,7 @@ namespace MinesQuarries
                 displayName: displayName,
                 ingredients: new List<IngredientElement>
                 {
-                    new(typeof(IronShovelItem), 1, staticIngredient: true),
+                    new(typeof(WoodenShovelItem), 1, staticIngredient: true),
                     new(typeof(StockpileItem), 1, staticIngredient: true),
                 },
                 items: new List<CraftingElement> { new CraftingElement<SandPitItem>() }
@@ -74,7 +74,7 @@ namespace MinesQuarries
                 displayName: displayName,
                 ingredients: new List<IngredientElement>
                 {
-                    new(typeof(IronShovelItem), 1, staticIngredient: true),
+                    new(typeof(WoodenShovelItem), 1, staticIngredient: true),
                     new(typeof(StockpileItem), 1, staticIngredient: true),
                 },
                 items: new List<CraftingElement> { new CraftingElement<ClayPitItem>() }

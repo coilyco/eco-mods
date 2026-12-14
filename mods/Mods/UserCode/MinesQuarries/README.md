@@ -31,6 +31,12 @@ The quarries take in stone pickaxes and produce their respective rock type. Whil
 
 ### Pits
 
-TODO
+Pits are objects that dig an endless supply of dirt, sand, or clay. There are 3 types of pit available: Dirt, Sand, Clay. All three are crafted at the Tool Bench from a wooden shovel and a stockpile, so every pit is available on day 1.
 
-There are 3 types of pit available: Sand, Dirt, Clay.
+A pit must be placed on the material it digs. A sand or clay pit needs more than 100 of its blocks within 5 blocks of the pit, and a dirt pit needs at least 1 dirt block nearby. The pit's status window shows how many blocks it found.
+
+Each dig uses up one shovel. A better shovel digs more per dig:
+
+* **Dirt Digging** - a wooden shovel, for 100 dirt.
+* **Sand Digging (Wooden Shovel)** and **Clay Digging (Wooden Shovel)** - a wooden shovel, for 40 sand or 40 clay.
+* **Sand Digging** and **Clay Digging** - an iron shovel, for 400 sand or 400 clay.
