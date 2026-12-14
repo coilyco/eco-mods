@@ -69,3 +69,7 @@ bunwulf-agricultural *ARGS:
 # Regenerate BunWulfStructural recipes from recipes.yml.
 bunwulf-structural *ARGS:
     @bash mods/scripts/ward-command.sh bunwulf-structural "$@"
+
+# Build one scene's bundle headless: SCENE and OUT relative to unity/, optional BuildTarget. See docs/agent-bundle-build.md.
+build-bundle scene out target="":
+    @bash scripts/unity-build-bundle.sh "{{scene}}" "{{out}}" "{{target}}"

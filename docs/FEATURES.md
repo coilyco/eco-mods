@@ -15,7 +15,9 @@ Repository-level inventory for `eco-mods`.
   main on the pinned Eco server, failing on a compile error or start abort the
   type-check cannot see. Dispatch-only until a dispatched run is green, then on
   UserCode PRs. The harness lives in eco-ops.
-- Unity build pipelines are intentionally out of scope for this first pass.
+- `just build-bundle` builds one scene's asset bundle headless through a
+  batchmode twin of ModKit's menu item, for agents. Not wired into CI yet. See
+  [agent-bundle-build.md](agent-bundle-build.md).
 
 ## See also
 
