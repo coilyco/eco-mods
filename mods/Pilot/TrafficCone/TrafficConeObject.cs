@@ -3,8 +3,10 @@ namespace TrafficCone
     using System;
     using System.Collections.Generic;
     using Eco.Core.Items;
+    using Eco.Gameplay.Items;
     using Eco.Gameplay.Objects;
     using Eco.Gameplay.Occupancy;
+    using Eco.Shared.Items;
     using Eco.Shared.Localization;
     using Eco.Shared.Math;
     using Eco.Shared.Serialization;
