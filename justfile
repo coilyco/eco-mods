@@ -13,7 +13,7 @@ default:
 
 # Type-check all server mods against Eco.ReferenceAssemblies.
 build-mods *ARGS:
-    @bash mods/scripts/ward-command.sh build "$@"
+    @bash mods/scripts/just-command.sh build "$@"
 
 # Refresh the locked Python environment for mod tooling.
 lock-mods *ARGS:
@@ -21,15 +21,15 @@ lock-mods *ARGS:
 
 # Test deterministic per-mod packaging and release-asset publishing.
 test-mod-packages *ARGS:
-    @bash mods/scripts/ward-command.sh test-packages "$@"
+    @bash mods/scripts/just-command.sh test-packages "$@"
 
 # Lint and format-check the mod package tooling.
 lint-mod-packages *ARGS:
-    @bash mods/scripts/ward-command.sh lint-packages "$@"
+    @bash mods/scripts/just-command.sh lint-packages "$@"
 
 # Format the mod package tooling.
 format-mod-packages *ARGS:
-    @bash mods/scripts/ward-command.sh format-packages "$@"
+    @bash mods/scripts/just-command.sh format-packages "$@"
 
 # Compile the Python tooling to catch syntax errors.
 python-syntax *ARGS:
@@ -41,28 +41,28 @@ validate-ci *ARGS:
 
 # Package MOD_NAME under .build/mod-package for MOD_SOURCE_REVISION.
 package-mod *ARGS:
-    @bash mods/scripts/ward-command.sh package-mod "$@"
+    @bash mods/scripts/just-command.sh package-mod "$@"
 
 # Publish .build/mod-package as GitHub Release assets. Needs gh, GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_SHA.
 publish-mod *ARGS:
-    @bash mods/scripts/ward-command.sh publish-mod "$@"
+    @bash mods/scripts/just-command.sh publish-mod "$@"
 
 # Refresh the assets folder from eco-mods-assets. Pass optional --branch NAME after `--`.
 copy-assets *ARGS:
-    @bash mods/scripts/ward-command.sh copy-assets "$@"
+    @bash mods/scripts/just-command.sh copy-assets "$@"
 
 # Zip Mods/UserCode/<name> into <name>.zip. Pass NAME after `--`.
 zip-assets *ARGS:
-    @bash mods/scripts/ward-command.sh zip-assets "$@"
+    @bash mods/scripts/just-command.sh zip-assets "$@"
 
 # Zip a UserCode mod and deploy the archive to the Eco server. Pass NAME after `--`.
 push-asset *ARGS:
-    @bash mods/scripts/ward-command.sh push-asset "$@"
+    @bash mods/scripts/just-command.sh push-asset "$@"
 
 # Regenerate BunWulfAgricultural plants from templates.
 bunwulf-agricultural *ARGS:
-    @bash mods/scripts/ward-command.sh bunwulf-agricultural "$@"
+    @bash mods/scripts/just-command.sh bunwulf-agricultural "$@"
 
 # Regenerate BunWulfStructural recipes from recipes.yml.
 bunwulf-structural *ARGS:
-    @bash mods/scripts/ward-command.sh bunwulf-structural "$@"
+    @bash mods/scripts/just-command.sh bunwulf-structural "$@"
