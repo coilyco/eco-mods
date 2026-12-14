@@ -1,0 +1,147 @@
+"""Write the traffic cone mesh as OBJ + MTL, for the COI-4994 pilot.
+
+A cone is a surface of revolution, so it is generated rather than modelled:
+the source is reviewable and the output is byte-identical every run. Units are
+metres, Y up, origin at the centre of the base, which sits on y=0.
+"""
+
+from __future__ import annotations
+
+import argparse
+import math
+from collections import Counter
+from pathlib import Path
+
+SEGMENTS = 16
+TRI_BUDGET = 400
+
+BASE_HALF = 0.20
+BASE_HEIGHT = 0.03
+BODY_TOP = 0.70
+BODY_R_BOTTOM = 0.16
+BODY_R_TOP = 0.025
+# (top of band, material), bottom to top, starting at the base plate.
+BANDS = [(0.30, "Orange"), (0.40, "White"), (0.50, "Orange"), (0.58, "White"), (BODY_TOP, "Orange")]
+MATERIALS = {"Orange": (0.96, 0.36, 0.05), "White": (0.95, 0.95, 0.95), "Black": (0.06, 0.06, 0.06)}
+
+
+def radius_at(y: float) -> float:
+    t = (y - BASE_HEIGHT) / (BODY_TOP - BASE_HEIGHT)
+    return BODY_R_BOTTOM + (BODY_R_TOP - BODY_R_BOTTOM) * t
+
+
+class Mesh:
+    def __init__(self) -> None:
+        self.v: list[tuple[float, float, float]] = []
+        self.vt: list[tuple[float, float]] = []
+        self.vn: list[tuple[float, float, float]] = []
+        self.groups: dict[str, list[list[tuple[int, int, int]]]] = {}
+
+    def vert(self, p, uv, n) -> tuple[int, int, int]:
+        self.v.append(p)
+        self.vt.append(uv)
+        self.vn.append(n)
+        i = len(self.v)
+        return (i, i, i)
+
+    def face(self, material: str, corners: list[tuple[int, int, int]]) -> None:
+        self.groups.setdefault(material, []).append(corners)
+
+    def triangles(self) -> int:
+        return sum(len(f) - 2 for faces in self.groups.values() for f in faces)
+
+
+def box_quad(mesh: Mesh, corners, normal) -> None:
+    uvs = [(0, 0), (1, 0), (1, 1), (0, 1)]
+    mesh.face("Black", [mesh.vert(c, uv, normal) for c, uv in zip(corners, uvs)])
+
+
+def build() -> Mesh:
+    mesh = Mesh()
+    h, b = BASE_HALF, BASE_HEIGHT
+    # Base plate, counter-clockwise seen from outside.
+    box_quad(mesh, [(-h, 0, h), (-h, 0, -h), (h, 0, -h), (h, 0, h)], (0, -1, 0))
+    box_quad(mesh, [(-h, b, h), (h, b, h), (h, b, -h), (-h, b, -h)], (0, 1, 0))
+    box_quad(mesh, [(-h, 0, h), (h, 0, h), (h, b, h), (-h, b, h)], (0, 0, 1))
+    box_quad(mesh, [(h, 0, -h), (-h, 0, -h), (-h, b, -h), (h, b, -h)], (0, 0, -1))
+    box_quad(mesh, [(h, 0, h), (h, 0, -h), (h, b, -h), (h, b, h)], (1, 0, 0))
+    box_quad(mesh, [(-h, 0, -h), (-h, 0, h), (-h, b, h), (-h, b, -h)], (-1, 0, 0))
+
+    slope = (BODY_R_BOTTOM - BODY_R_TOP) / (BODY_TOP - BASE_HEIGHT)
+    y0 = BASE_HEIGHT
+    for y1, material in BANDS:
+        r0, r1 = radius_at(y0), radius_at(y1)
+        for i in range(SEGMENTS):
+            corners = []
+            for k, r, y in ((i, r0, y0), (i, r1, y1), (i + 1, r1, y1), (i + 1, r0, y0)):
+                a = 2 * math.pi * k / SEGMENTS
+                n = (math.cos(a), slope, math.sin(a))
+                length = math.sqrt(sum(c * c for c in n))
+                p = (r * math.cos(a), y, r * math.sin(a))
+                corners.append(mesh.vert(p, (k / SEGMENTS, y / BODY_TOP), tuple(c / length for c in n)))
+            mesh.face(material, corners)
+        y0 = y1
+
+    cap = [
+        mesh.vert((BODY_R_TOP * math.cos(a), BODY_TOP, BODY_R_TOP * math.sin(a)), (0.5, 1), (0, 1, 0))
+        for a in (2 * math.pi * k / SEGMENTS for k in range(SEGMENTS))
+    ]
+    mesh.face("Orange", cap[::-1])
+    return mesh
+
+
+def check(mesh: Mesh) -> None:
+    """Every face winds toward its stored normal, the body and cap are closed, and the budget holds."""
+    pos = lambda idx: mesh.v[idx - 1]  # noqa: E731
+    edges: Counter[tuple] = Counter()
+    for faces in mesh.groups.values():
+        for f in faces:
+            a, b, c = (pos(x[0]) for x in f[:3])
+            u = [b[i] - a[i] for i in range(3)]
+            w = [c[i] - a[i] for i in range(3)]
+            cross = (u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0])
+            if sum(cross[i] * mesh.vn[f[0][2] - 1][i] for i in range(3)) <= 0:
+                raise SystemExit(f"face at {a} winds against its normal")
+            for x, y in zip(f, f[1:] + f[:1]):
+                edges[(tuple(round(v, 6) for v in pos(x[0])), tuple(round(v, 6) for v in pos(y[0])))] += 1
+    # The body's bottom ring rests on the base plate and is left open, so it is skipped.
+    on_plate = lambda e: abs(e[0][1] - BASE_HEIGHT) < 1e-9 and abs(e[1][1] - BASE_HEIGHT) < 1e-9  # noqa: E731
+    for a, c in edges:
+        if on_plate((a, c)) or a[1] < BASE_HEIGHT - 1e-9 or c[1] < BASE_HEIGHT - 1e-9:
+            continue
+        if edges[(a, c)] != 1 or edges[(c, a)] != 1:
+            raise SystemExit(f"open or flipped edge {a} -> {c}")
+    tris = mesh.triangles()
+    if tris > TRI_BUDGET:
+        raise SystemExit(f"{tris} triangles exceeds the {TRI_BUDGET} budget")
+
+
+def write(mesh: Mesh, out: Path) -> None:
+    out.parent.mkdir(parents=True, exist_ok=True)
+    mtl = out.with_suffix(".mtl")
+    lines = ["# generated by mods/scripts/models/traffic_cone.py", f"mtllib {mtl.name}", "o TrafficCone"]
+    lines += [f"v {x:.5f} {y:.5f} {z:.5f}" for x, y, z in mesh.v]
+    lines += [f"vt {u:.5f} {v:.5f}" for u, v in mesh.vt]
+    lines += [f"vn {x:.5f} {y:.5f} {z:.5f}" for x, y, z in mesh.vn]
+    for material, faces in mesh.groups.items():
+        lines.append(f"usemtl {material}")
+        lines += ["f " + " ".join(f"{v}/{t}/{n}" for v, t, n in f) for f in faces]
+    out.write_text("\n".join(lines) + "\n")
+    mtl_lines = ["# generated by mods/scripts/models/traffic_cone.py"]
+    for name, (r, g, b) in MATERIALS.items():
+        mtl_lines += [f"newmtl {name}", f"Kd {r:.3f} {g:.3f} {b:.3f}", ""]
+    mtl.write_text("\n".join(mtl_lines))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("out", type=Path)
+    args = parser.parse_args()
+    mesh = build()
+    check(mesh)
+    write(mesh, args.out)
+    print(f"{args.out}: {len(mesh.v)} vertices, {mesh.triangles()} triangles, materials {sorted(mesh.groups)}")
+
+
+if __name__ == "__main__":
+    main()
