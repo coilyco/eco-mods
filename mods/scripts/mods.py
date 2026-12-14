@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Asset and recipe tooling for eco-mods.
 
-Subcommands mirror what used to live in tasks.py. Ward exposes them through
-the repository command catalog. See ../justfile.
+Subcommands mirror what used to live in tasks.py. The justfile exposes them.
+See ../justfile.
 
-push-asset has moved out of Python entirely: zip-assets is now a Ward helper,
+push-asset has moved out of Python entirely: zip-assets is now a shell helper,
 and the actual upload lives in `coily gaming eco mod push`. This script
 keeps the Python-heavy verbs (copy-assets, bunwulf-*) and the cleaner
 zip helpers shared by copy-assets.

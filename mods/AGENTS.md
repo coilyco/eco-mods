@@ -37,7 +37,7 @@ just push-asset <ModName>
 
 ## Validation
 
-`just build-mods` type-checks all mods against `Eco.ReferenceAssemblies`. Run the Ward validation verbs before pushing. Run tests, linters, and builds without asking. Fix failures. Never use `--no-verify`.
+`just build-mods` type-checks all mods against `Eco.ReferenceAssemblies`. Run the `just` validation verbs before pushing. Run tests, linters, and builds without asking. Fix failures. Never use `--no-verify`.
 
 ## Safety
 

@@ -31,7 +31,7 @@ targeting `Eco.ReferenceAssemblies` v0.13.0-beta (Cycle 13).
 ## Tooling and design
 
 `main.cs` regenerates the Librarian recipes from Eco core, and `scripts/mods.py` with `recipes.yml` and
-`templates/` drives asset packaging, agricultural codegen, and deployment through Ward verbs, distributed
+`templates/` drives asset packaging, agricultural codegen, and deployment through `just` verbs, distributed
 as a per-mod `.zip` at the repo root. Three ideas recur: sustainability on a renewable-but-expensive
 axis, vertical integration as the balance lever, and vanilla parity by generation.
 
