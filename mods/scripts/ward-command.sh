@@ -55,7 +55,7 @@ case "$action" in
     uv run python scripts/mods.py "$action"
     ;;
   *)
-    echo "unknown Ward action: $action" >&2
+    echo "unknown action: $action" >&2
     exit 2
     ;;
 esac

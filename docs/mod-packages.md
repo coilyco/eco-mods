@@ -32,6 +32,6 @@ secret. The hosted `mods` job needs no egress proxy.
 
 ## Local commands
 
-Set `MOD_NAME`, `MOD_PACKAGE_NAME`, and `MOD_SOURCE_REVISION`, then run `ward
-exec package-mod`. `just test-mod-packages` runs the archive and publishing tests.
+Set `MOD_NAME`, `MOD_PACKAGE_NAME`, and `MOD_SOURCE_REVISION`, then run `just
+package-mod`. `just test-mod-packages` runs the archive and publishing tests.
 `just publish-mod` needs `gh`, `GITHUB_TOKEN`, `GITHUB_REPOSITORY` and `GITHUB_SHA`.
