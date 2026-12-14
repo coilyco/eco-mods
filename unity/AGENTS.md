@@ -17,7 +17,7 @@ Vendored files under `Assets/` are upstream. Do not edit or move them, and favor
 
 ## Commands
 
-Run `just pre-commit-all` from this directory. Bundle builds happen in the Unity Editor, not in a shell.
+Run `just pre-commit-all` from this directory. Bundle builds happen in the Unity Editor, or headless with `just build-bundle` from the repository root ([agent-bundle-build.md](../docs/agent-bundle-build.md)). `Assets/AgentTools/` is ours, not vendored.
 
 `just copy-assets` from the repository root is the verb that moves built assets into `mods/Mods/UserCode/`. It is currently broken, because it still clones a retired remote instead of reading `Builds/` here. Tracked in eco-mods#28.
 

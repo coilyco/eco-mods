@@ -66,3 +66,11 @@ bunwulf-agricultural *ARGS:
 # Regenerate BunWulfStructural recipes from recipes.yml.
 bunwulf-structural *ARGS:
     @bash mods/scripts/just-command.sh bunwulf-structural "$@"
+
+# Build one scene's bundle headless: SCENE and OUT relative to unity/, optional BuildTarget. See docs/agent-bundle-build.md.
+build-bundle scene out target="":
+    @bash scripts/unity-build-bundle.sh "{{scene}}" "{{out}}" "{{target}}"
+
+# Regenerate the traffic cone mesh (OBJ + MTL) for the COI-4994 pilot.
+model-traffic-cone:
+    @uv run --project mods python mods/scripts/models/traffic_cone.py unity/Assets/Models/TrafficCone/TrafficCone.obj
