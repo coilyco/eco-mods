@@ -9,6 +9,10 @@ ward:
 This repository owns Kai's public Eco mod source, retained Unity assets,
 package tooling, and package publication workflows.
 
+## Project shape
+
+See the README for layout.
+
 ## Repo boundaries
 
 Server configuration and installed third-party mods live in
@@ -20,6 +24,10 @@ those operational concerns out of this source repository.
 Route development through the [`justfile`](justfile) (`just <verb>`). Use the
 focused build, lint, format, package, and validation verbs for the mod being
 changed.
+
+## Validation
+
+Run `pre-commit run --all-files` before committing.
 
 ## Safety
 
