@@ -2,7 +2,7 @@
 org = "coilyco"
 
 [tool.agentic-os.documentation-layout]
-band = "micro"
+band = "small"
 # Placement only. excludes stopped reaching the size caps in agentic-os#1108.
 excludes = [
   "mods/",
