@@ -1,5 +1,4 @@
 # Repo gate on a hosted runner (public repo). Mod publishing is publish-mods.yml.
-# Details: docs/mod-packages.md.
 name: ci
 
 on:

@@ -9,13 +9,6 @@ ward:
 This repository owns Kai's public Eco mod source, retained Unity assets,
 package tooling, and package publication workflows.
 
-## Project shape
-
-`mods/` holds the C# mod projects and the public listing copy that ships to
-mod.io, `unity/` vendors the EcoModKit SDK and retained Unity assets, and
-`unity-embedded/` holds the embedded variants. `scripts/` holds the shell that
-CI steps invoke on one line.
-
 ## Repo boundaries
 
 Server configuration and installed third-party mods live in
@@ -27,11 +20,6 @@ those operational concerns out of this source repository.
 Route development through the [`justfile`](justfile) (`just <verb>`). Use the
 focused build, lint, format, package, and validation verbs for the mod being
 changed.
-
-## Validation
-
-Run the applicable validation and packaging verbs. Preserve Git LFS
-assets and keep secrets out of tracked files.
 
 ## Safety
 

@@ -9,8 +9,7 @@ Repository-level inventory for `eco-mods`.
 - The gate covers root hygiene, package-tool tests, and the `mods/` C#
   build.
 - `.github/workflows/publish-mods.yml` publishes nine independent, install-ready
-  packages from main as release assets on a `mods-<sha>` tag (COI-3122). See
-  [mod-packages.md](mod-packages.md).
+  packages from main as release assets on a `mods-<sha>` tag (COI-3122).
 - `.github/workflows/eco-boot.yml` boots `Mods/UserCode` with coilyco/eco-ops
   main on the pinned Eco server, failing on a compile error or start abort the
   type-check cannot see. Dispatch-only until a dispatched run is green, then on

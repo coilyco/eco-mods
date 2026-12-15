@@ -16,8 +16,7 @@ handful of specialty hardware items. Standalone mods include
 mining and quarrying operations, designed around vertical integration),
 **ShopBoat** (a mobile shop world object), and **WorldCounter** (world
 statistics tracking). CI publishes each mod as an independent, install-ready
-release asset (COI-3122). [The package guide](../docs/mod-packages.md) documents
-the Git LFS boundary and archive layout.
+release asset (COI-3122).
 
 See also [eco-cycle-prep](https://github.com/coilyco-bridge/eco-cycle-prep) for cycle-prep automation (worldgen rolls, Discord announcements, mod sync). The official modkit lives at [StrangeLoopGames/EcoModKit](https://github.com/StrangeLoopGames/EcoModKit), modding docs are at [docs.play.eco](https://docs.play.eco/) and [wiki.play.eco/en/Modding](https://wiki.play.eco/en/Modding), and other community mods are catalogued on [mod.io](https://mod.io/g/eco).
 
