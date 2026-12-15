@@ -11,10 +11,7 @@ package tooling, and package publication workflows.
 
 ## Project shape
 
-`mods/` holds the C# mod projects and the public listing copy that ships to
-mod.io, `unity/` vendors the EcoModKit SDK and retained Unity assets, and
-`unity-embedded/` holds the embedded variants. `scripts/` holds the shell that
-CI steps invoke on one line.
+See the README for layout.
 
 ## Repo boundaries
 
@@ -30,8 +27,7 @@ changed.
 
 ## Validation
 
-Run the applicable validation and packaging verbs. Preserve Git LFS
-assets and keep secrets out of tracked files.
+Run `pre-commit run --all-files` before committing.
 
 ## Safety
 

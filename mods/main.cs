@@ -67,36 +67,29 @@ namespace BunWulfModsPublic
 
     public static class BunWulfEducational
     {
-        // Tier Extraction then Skill Level Replacement
         private static readonly string TierExtractionPattern = @".*Tier\((\d)\).*";
         private static readonly string RequiresSkillLevelPattern = @"RequiresSkill.*?(\d)";
         private static readonly string RequiresSkillLevelReplacement =
             @"RequiresSkill(typeof(LibrarianSkill), $1";
 
-        // Skill Extraction then Skill Replacement
         private static readonly string SkillExtractionPattern = @"(\w+)LavishResourcesTalent";
         private static readonly string SkillReplacement = "Librarian";
 
-        // Recipe Replacement
         private static readonly string SkillBookRecipePattern = @"(\w+SkillBookRecipe)";
         private static readonly string ResearchPaperRecipePattern = @"(\w+Research\w+Recipe)";
         private static readonly string RecipeReplacement = "Librarian$1";
 
-        // Description Replacement
         public static readonly string ResearchPaperDescriptionPattern =
             @"([\w\s]+? Research Paper \w+?)";
         public static readonly string SkillBookDescriptionPattern = @"([\w\s]+? Skill Book)";
         private static readonly string DescriptionReplacement = "Librarian $1";
 
-        // Labor Replacement
         private static readonly string LaborPattern = @"typeof\((?!LibrarianSkill)\w+Skill\)";
         private static readonly string LaborReplacement = "typeof(LibrarianSkill)";
 
-        // Namespace replacement
         private static readonly string NamespacePattern = @"namespace .*";
         private static readonly string NamespaceReplacement = "namespace BunWulfEducational";
 
-        // Using replacement
         private static readonly string FirstGameplayUsingPattern =
             @"using Eco.Gameplay.Items.Recipes;";
         private static readonly string FirstGameplayUsingReplacement =
@@ -109,18 +102,15 @@ namespace BunWulfModsPublic
         private static readonly string ThirdGameplayUsingReplacement =
             "using Eco.Gameplay.Players;\n    using Eco.Mods.TechTree;";
 
-        // Experience Replacement
         private static readonly string ExperiencePattern =
             @"this.ExperienceOnCraft = \d+(\.\d+f?|f)?";
         private static readonly string ExperienceReplacement = "this.ExperienceOnCraft = $1";
 
-        // Simple Computer Lab and Laser Replacements
         private static readonly string ComputerLabPattern =
             @"RecipeVariant.RegisterDefault<ComputerLabRecipe>(DifficultySettingsConfig.EndgameRecipesNormal);";
         private static readonly string LaserPattern =
             @"RecipeVariant.RegisterDefault<LaserRecipe>(DifficultySettingsConfig.EndgameRecipesNormal);";
 
-        // Default Skill Book Replacement
         // The "" + is for readability, it's a no-op
         private static readonly string DefaultSkillBookExtractor =
             "" + @"RegisterDefault<(?!Librarian)(\w+)SkillBookRecipe>";
@@ -129,7 +119,6 @@ namespace BunWulfModsPublic
         private static readonly string DefaultSkillBookReplacement =
             "" + "RegisterDefault<Librarian$1SkillBookRecipe>";
 
-        // Expensive Skill Book Replacement
         private static readonly string ExpensiveSkillBookExtractor =
             "" + @"Register<(?!Librarian)(\w+)SkillBookRecipe>";
         private static readonly string ExpensiveSkillBookPattern =
@@ -174,8 +163,6 @@ namespace BunWulfModsPublic
             {
                 bool found;
                 string fileName = Path.GetFileName(file);
-                // string sourceFilePath = Path.Combine(coreTechDirectory, fileName);
-                // Console.WriteLine("[BunWulfEducational] reading " + sourceFilePath);
                 string fileData = File.ReadAllText(file);
 
                 Match tierMatch = Regex.Match(fileData, TierExtractionPattern);
@@ -191,7 +178,6 @@ namespace BunWulfModsPublic
                     );
                 }
 
-                // Set the RequiresSkill level to the tier, and replace with LibrarianSkill
                 fileData = TextProcessing.ExtractThenReplaceRegex(
                     fileData,
                     fileName,
@@ -222,7 +208,6 @@ namespace BunWulfModsPublic
                     TextProcessing.SkillScrollPattern
                 );
 
-                // Replace with LibrarianSkill labor
                 (fileData, found) = TextProcessing.StaticReplacePattern(
                     fileData,
                     fileName,
@@ -233,11 +218,9 @@ namespace BunWulfModsPublic
                 {
                     // If the pattern is not found, we likely aren't in a recipe file
                     // so we skip the file.
-                    // Console.WriteLine("[BunWulfEducational]\tskipping write for " + fileName);
                     continue;
                 }
 
-                // Replace the namespace with BunWulfEducational
                 (fileData, found) = TextProcessing.StaticReplacePattern(
                     fileData,
                     fileName,
@@ -251,7 +234,6 @@ namespace BunWulfModsPublic
                     );
                 }
 
-                // Fixes using statements
                 (fileData, found) = TextProcessing.StaticReplacePattern(
                     fileData,
                     fileName,
@@ -263,7 +245,6 @@ namespace BunWulfModsPublic
                     throw new InvalidOperationException($"Using pattern not found in {fileName}");
                 }
 
-                // Updates description
                 fileData = Regex.Replace(
                     fileData,
                     SkillBookDescriptionPattern,
@@ -302,8 +283,6 @@ namespace BunWulfModsPublic
 
             string fileData = File.ReadAllText(sourceFilePath);
 
-            // fileData = fileData.Replace(ComputerLabPattern, "");
-            // fileData = fileData.Replace(LaserPattern, "");
 
             while (true)
             {
@@ -341,7 +320,6 @@ namespace BunWulfModsPublic
                 }
             }
 
-            // Replace the namespace with BunWulfEducational
             (fileData, _) = TextProcessing.StaticReplacePattern(
                 fileData,
                 sourceFilePath,
@@ -349,7 +327,6 @@ namespace BunWulfModsPublic
                 NamespaceReplacement
             );
 
-            // Fixes using statements
             (fileData, _) = TextProcessing.StaticReplacePattern(
                 fileData,
                 sourceFilePath,
@@ -416,8 +393,6 @@ namespace BunWulfModsPublic
                 }
 
                 string fileName = Path.GetFileName(file);
-                // string sourceFilePath = Path.Combine(coreDirectory, fileName);
-                // Console.WriteLine("[BunWulfEducational] reading " + sourceFilePath);
 
                 int techLevel = 0;
                 if (file.Contains("Basic"))
@@ -535,20 +510,6 @@ namespace BunWulfModsPublic
         public static readonly string SkillBookPattern = @".*(class \w+SkillBook) .*";
         public static readonly string SkillScrollPattern = @".*(class \w+SkillScroll) .*";
 
-        // public static (string, bool) RemoveLine(string recipeData, string file, string pattern)
-        // {
-        //     string[] recipeLines = recipeData.Split(new[] { '\n' }, StringSplitOptions.None);
-        //     foreach (string line in recipeLines)
-        //     {
-        //         Match match = Regex.Match(line, pattern);
-        //         if (match.Success)
-        //         {
-        //             recipeData = recipeData.Replace(line, "");
-        //             return (recipeData, true);
-        //         }
-        //     }
-        //     return (recipeData, false);
-        // }
 
         public static (string, bool) StaticReplacePattern(
             string recipeData,
@@ -596,17 +557,13 @@ namespace BunWulfModsPublic
                 return recipeData;
             }
 
-            // Inside of recipeData, replace pattern with replacement, using
-            // extractedValue as the input value into the replacement.
 
             Console.WriteLine(
                 $"[BunWulfEducational]\tInterpolating {extractedValue} into {replacement}"
             );
 
-            // replacementInterpolated = RegisterDefault<LibrarianSmeltingSkillBookRecipe>
             string replacementInterpolated = replacement.Replace("$1", extractedValue);
 
-            // interpolate into the pattern as well
 
             string patternInterpolated = pattern.Replace("$1", extractedValue);
 
@@ -668,9 +625,7 @@ namespace BunWulfModsPublic
         {
             List<string> recipeLines =
                 new(recipeData.Split(new[] { '\n' }, StringSplitOptions.None));
-            // Console.WriteLine($"[BunWulfEducational]\tRemoving \"{className}\" from recipe");
 
-            // Step 1: Identify the line where the class starts.
             int classStartLine = -1;
             for (int line = 0; line < recipeLines.Count; line++)
             {
@@ -682,15 +637,8 @@ namespace BunWulfModsPublic
             }
             if (classStartLine == -1)
             {
-                // Console.WriteLine(
-                //     $"[BunWulfEducational]\t\tCouldn't find {className} in {file}:{key}"
-                // );
             }
-            // Console.WriteLine(
-            //     $"[BunWulfEducational]\t\tFound \"{className}\" at line {classStartLine}"
-            // );
 
-            // Step 2: Move class start line upwards if the class has any annotations.
             for (int index = classStartLine; index >= 0; index--)
             {
                 string line = recipeLines[index].Trim();
@@ -707,11 +655,7 @@ namespace BunWulfModsPublic
                     break;
                 }
             }
-            // Console.WriteLine(
-            //     $"[BunWulfEducational]\t\tMoved class start line to {classStartLine} due to annotations"
-            // );
 
-            // Step 3: Count brackets to find the end of the class.
             int bracketCount = 0;
             int classStartIndex = recipeData.IndexOf(className);
             bool bracketsStarted = false;
@@ -736,22 +680,11 @@ namespace BunWulfModsPublic
             }
             if (bracketCount != 0 || classEndIndex == 0)
             {
-                // Console.WriteLine(
-                //     $"[BunWulfEducational]\t\tCouldn't find end of class in {file}:{key}"
-                // );
             }
             int classEndLine = recipeData[..classEndIndex].Split('\n').Length;
-            // Console.WriteLine(
-            //     $"[BunWulfEducational]\t\tClass end bracket found at line {classEndLine}"
-            // );
 
-            // Step 4: Remove the lines from the start to the end of the class.
-            // Console.WriteLine(
-            //     $"[BunWulfEducational]\t\tRemoving lines {classStartLine} to {classEndLine}"
-            // );
             recipeLines.RemoveRange(classStartLine, classEndLine - classStartLine);
 
-            // Step -1: Join the lines back together to get a single string.
             recipeData = string.Join("\n", recipeLines);
             return recipeData;
         }

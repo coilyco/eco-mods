@@ -27,26 +27,22 @@ namespace WorldCounter
             );
             Dictionary<WrappedWorldPosition3i, (string, int)> blockCounts = new();
 
-            // Count the number of each block type in the area
             foreach (WrappedWorldPosition3i blockLocation in blockLocations)
             {
                 Block block = World.GetBlock(blockLocation);
                 if (block != null)
                 {
-                    // Skip blocks that should be excluded
                     if (ExcludeBlock(block))
                     {
                         continue;
                     }
 
-                    // Get the display name of the block, skip blocks for which you can't find a name
                     string displayName = GetName(block.GetType());
                     if (displayName == "")
                     {
                         continue;
                     }
 
-                    // Increment the count of the block
                     blockCounts[blockLocation] = (displayName, 1);
                     if (blockCounts.ContainsKey(blockLocation))
                     {
@@ -69,7 +65,6 @@ namespace WorldCounter
             int radius
         )
         {
-            // Get a list of Vector3s that are within a 3d radius of the input position
             List<WrappedWorldPosition3i> positionsToCheck = new();
             WrappedWorldPosition3i wrappedPosition = WrappedWorldPosition3iCreate(
                 position.X,
@@ -137,7 +132,6 @@ namespace WorldCounter
                 return GetName(blockType.BaseType);
             }
 
-            // Return empty if you can't find a UILink
             return "";
         }
 

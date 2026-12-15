@@ -46,7 +46,6 @@ def process_recipes(recipes_changes, target_path):
         recipe_data = remove_pattern(recipe_data, file, skill_book_pattern)
         recipe_data = remove_pattern(recipe_data, file, skill_scroll_pattern)
 
-        # Replace keys in the recipe data.
         for key, configs in changes.items():
             recipe_data = replace_key(recipe_data, file, key, configs)
 
@@ -69,7 +68,6 @@ def remove_class(recipe_data, file, key, class_name):
     recipe_lines = recipe_data.split("\n")
     print(f'\tRemoving "{class_name}" from recipe')
 
-    # Step 1: Identify the line where the class starts.
     class_start_line = 0
     for line, value in enumerate(recipe_lines):
         if class_name in value:
@@ -79,7 +77,6 @@ def remove_class(recipe_data, file, key, class_name):
         raise TextProcessingException(f"\t\tCouldn't find {class_name} in {file}:{key}")
     print(f'\t\tFound "{class_name}" at line {class_start_line}')
 
-    # Step 2: Move class start line upwards if the class has any annotations.
     for index in range(class_start_line, 0, -1):
         line = recipe_lines[index].strip()
         if line.startswith("["):
@@ -90,7 +87,6 @@ def remove_class(recipe_data, file, key, class_name):
             break
     print(f"\t\tMoved class start line to {class_start_line} due to annotations")
 
-    # Step 3: Count brackets to find the end of the class.
     bracket_count = 0
     class_end_index = 0
     recipe_data = "\n".join(recipe_lines)
@@ -111,12 +107,10 @@ def remove_class(recipe_data, file, key, class_name):
     class_end_line = recipe_data[:class_end_index].count("\n") + 1
     print(f"\t\tclass end bracket found at line {class_end_line}")
 
-    # Step 4: Translate the class end index to a line number, remove the lines.
     print(f"\t\tRemoving lines {class_start_line} to {class_end_line}")
     recipe_lines = recipe_data.split("\n")
     del recipe_lines[class_start_line:class_end_line]
 
-    # Step -1: Join the lines back together to get a single string.
     recipe_data = "\n".join(recipe_lines)
     return recipe_data
 

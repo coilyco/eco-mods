@@ -42,14 +42,11 @@ namespace WorldCounter
         {
             if (this.countsElement != null && this.progressElement != null)
             {
-                // Generate progress value
                 int progress = RoundNumber(100 * time / 60);
 
-                // Generate progress message, assign to element
                 string progressMessage = Localizer.DoStr($"Bookkeeping progress: {progress}%");
                 this.progressElement.SetStatusMessage(true, Localizer.DoStr(progressMessage));
 
-                // Generate retrieve count positions
                 Dictionary<WrappedWorldPosition3i, (string, int)> newCounts = Counter.GetCounts(
                     this.GetPosition(),
                     this.GetRadius(time)
@@ -59,7 +56,6 @@ namespace WorldCounter
                     this.countPositions[kvp.Key] = kvp.Value;
                 }
 
-                // Aggregate counts from the various positions
                 SortedDictionary<string, int> countsValues = new();
                 foreach (
                     KeyValuePair<WrappedWorldPosition3i, (string, int)> kvp in this.countPositions
@@ -75,7 +71,6 @@ namespace WorldCounter
                     }
                 }
 
-                // Generate counts message, assign to element
                 string countsMessage = "Nearby blocks:\n";
                 foreach (KeyValuePair<string, int> kvp in countsValues)
                 {

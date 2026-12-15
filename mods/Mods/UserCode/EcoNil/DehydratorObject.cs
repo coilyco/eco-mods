@@ -32,7 +32,6 @@ namespace EcoNil
         public override LocString DisplayName => Localizer.DoStr("Dehydrator");
         public virtual Type RepresentedItemType => typeof(DehydratorItem);
 
-        // Balancing Configuration
 
         public static readonly int radius = 50;
         public static readonly float hydrationAdjustment = -0.05f;

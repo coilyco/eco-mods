@@ -27,8 +27,7 @@ README, which is the copy that renders as its mod.io store page.
 
 Every push to `main` publishes nine packages as release assets on a `mods-<sha>` tag,
 each fetching only its own Git LFS runtime assets and failing closed on an
-unmaterialized pointer (COI-3122). Archive layout and the LFS boundary are in
-[docs/mod-packages.md](docs/mod-packages.md).
+unmaterialized pointer (COI-3122).
 
 Mods target `Eco.ReferenceAssemblies` 0.13.0-beta. Dev verbs are recipes in the
 [`justfile`](justfile), and [`mods/README.md`](mods/README.md) covers layout,

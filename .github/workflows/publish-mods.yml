@@ -1,5 +1,5 @@
 # Packages each mod and publishes its ZIP as a release asset on a mods-<sha> tag (COI-3122).
-# Details, including the LFS boundary: docs/mod-packages.md.
+# Each job pulls only its own mods/Mods/UserCode/<Mod>/** LFS tree and the packager rejects a leftover pointer, so CI never needs the full Unity LFS set.
 name: publish-mods
 
 on:
