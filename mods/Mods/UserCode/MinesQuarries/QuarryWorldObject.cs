@@ -36,29 +36,21 @@ namespace MinesQuarries
         public static List<BlockOccupancy> blockOccupancies =
             new()
             {
-                // first layer, 3x1x3 @ y=0
-                // row 1, z=0
                 new(new Vector3i(0, 0, 0)),
                 new(new Vector3i(1, 0, 0)),
                 new(new Vector3i(2, 0, 0)),
-                // row 2, z=1
                 new(new Vector3i(2, 0, 1)),
                 new(new Vector3i(1, 0, 1)),
                 new(new Vector3i(0, 0, 1)),
-                // row 3, z=2
                 new(new Vector3i(0, 0, 2)),
                 new(new Vector3i(1, 0, 2)),
                 new(new Vector3i(2, 0, 2)),
-                // second layer, 3x1x3 @ y=1
-                // row 3, z=2
                 new(new Vector3i(2, 1, 2)),
                 new(new Vector3i(1, 1, 2)),
                 new(new Vector3i(0, 1, 2)),
-                // row 2, z=1
                 new(new Vector3i(0, 1, 1)),
                 new(new Vector3i(1, 1, 1)),
                 new(new Vector3i(2, 1, 1)),
-                // row 1, z=0
                 new(new Vector3i(2, 1, 0)),
                 new(new Vector3i(1, 1, 0)),
                 new(new Vector3i(0, 1, 0)),

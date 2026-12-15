@@ -42,7 +42,6 @@ namespace DirectCarbonCapture
         public virtual Type RepresentedItemType => typeof(DirectCarbonCaptureItem);
         private static readonly string[] fuelTagList = new[] { "Filter" }; //noloc
 
-        // Balancing Configuration
 
         // The DCC decomes less effective at higher pollution multipliers!
         public static readonly float pollutionTonsPerHour = (float)(

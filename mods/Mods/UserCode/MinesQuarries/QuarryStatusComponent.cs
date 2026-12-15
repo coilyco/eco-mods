@@ -36,7 +36,6 @@ namespace MinesQuarries
             {
                 LocString itemDisplayName = Search.GetDisplayName(block.Key);
 
-                // If this is the block we are looking for, check if it is above the percentage threshold
                 if (block.Key == this.blockType)
                 {
                     bool foundEnoughBlocks =
@@ -53,7 +52,6 @@ namespace MinesQuarries
                     this.Status = foundEnoughBlocks;
                     foundAnyBlocks = true;
                 }
-                // Otherwise, just display that we found the block
                 else
                 {
                     if (block.Value > 0.01)

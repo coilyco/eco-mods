@@ -30,10 +30,8 @@ namespace EcoNil
 
         private void Hydrate()
         {
-            // Run every < timePeriod > seconds
             if (this.Enabled && WorldTime.Seconds > this.lastTick + this.timePeriodSeconds)
             {
-                // Do business logic
                 this.AdjustLayers(
                     this.radius,
                     LayerNames.SoilMoisture,

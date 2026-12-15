@@ -25,10 +25,6 @@ sys.path.insert(0, MODS_DIR)
 import util  # noqa: E402
 
 
-# The generated UserCode and the source Unity project both live in this
-# repository now. USERCODE_PATH resolves against the script, and copy_assets
-# reads the sibling unity/ tree rather than cloning the retired
-# eco-mods-assets remote.
 USERCODE_PATH = os.path.join(MODS_DIR, "Mods", "UserCode")
 UNITY_USERCODE = os.path.join(MODS_DIR, os.pardir, "unity", "Builds", "Mods", "UserCode")
 

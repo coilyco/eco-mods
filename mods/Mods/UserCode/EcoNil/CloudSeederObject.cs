@@ -32,7 +32,6 @@ namespace EcoNil
         public override LocString DisplayName => Localizer.DoStr("Cloud Seeder");
         public virtual Type RepresentedItemType => typeof(CloudSeederItem);
 
-        // Balancing Configuration
 
         public static readonly int radius = 50;
         public static readonly float hydrationAdjustment = 0.05f;

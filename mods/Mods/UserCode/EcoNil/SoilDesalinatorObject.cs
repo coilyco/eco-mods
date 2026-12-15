@@ -38,7 +38,6 @@ namespace EcoNil
         public virtual Type RepresentedItemType => typeof(SoilDesalinatorItem);
         private static readonly string[] fuelTagList = new[] { "Salt Filter" }; //noloc
 
-        // Balancing Configuration
 
         public static readonly int radius = 20;
         public static readonly float saltStepPerInterval = 0.25f;

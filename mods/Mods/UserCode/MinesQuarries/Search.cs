@@ -65,14 +65,12 @@ namespace MinesQuarries
                         continue;
                     }
 
-                    // Skip anything that doesn't have a UI link
                     string itemName = GetDisplayName(blockName);
                     if (itemName == "")
                     {
                         continue;
                     }
 
-                    // Count the number of each block type
                     if (blockCounts.ContainsKey(blockName))
                     {
                         blockCounts[blockName]++;
@@ -124,7 +122,6 @@ namespace MinesQuarries
             bool maximumYAxis
         )
         {
-            // Get a list of Vector3s that are within a 3d radius of the input position
             List<WrappedWorldPosition3i> positionsToCheck = new();
             WrappedWorldPosition3i wrappedPosition = WrappedWorldPosition3i.Create(
                 position.X,
