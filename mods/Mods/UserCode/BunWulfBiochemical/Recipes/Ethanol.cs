@@ -21,7 +21,7 @@ namespace BunWulfBioChemical
                 {
                     new(
                         "Vegetable",
-                        10,
+                        8,
                         typeof(BiochemistSkill),
                         typeof(BiochemistLavishResourcesTalent)
                     ),

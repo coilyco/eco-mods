@@ -20,7 +20,7 @@ namespace BunWulfAgricultural
                 {
                     new(
                         typeof(RiceItem),
-                        20,
+                        13,
                         typeof(PaperMillingSkill),
                         typeof(PaperMillingLavishResourcesTalent)
                     ),
