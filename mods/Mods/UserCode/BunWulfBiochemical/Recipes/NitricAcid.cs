@@ -21,7 +21,7 @@ namespace BunWulfBioChemical
                 {
                     new(
                         typeof(CompostFertilizerItem),
-                        3,
+                        1,
                         typeof(BiochemistSkill),
                         typeof(BiochemistLavishResourcesTalent)
                     ),
