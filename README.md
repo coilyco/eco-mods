@@ -12,7 +12,7 @@ install-ready package.
 
 The **BunWulf** family extends farming and professions. Agricultural adds crop
 variety, Biochemical adds a plant-based Biochemist as an alternative to the
-petrochemical oil path, Educational adds a Librarian who can craft skill books
+petrochemical oil path, Educational adds a Librarian who can craft research papers
 across every discipline, and HardwareCo adds specialty hardware items.
 
 Standalone: **DirectCarbonCapture** for late-game CO2 mitigation, **EcoNil**

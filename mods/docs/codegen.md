@@ -8,7 +8,7 @@ A significant portion of code is generated, not hand-written:
 
 - `main.cs` reads Eco core files, transforms via regex into Librarian profession variants, outputs to `Mods/UserCode/BunWulfEducational/`.
 - `scripts/mods.py` + `util.py` + `recipes.yml` + `templates/` handle agricultural codegen and recipe transformations.
-- Do not hand-edit generated files in `BunWulfEducational/Recipes/Tech/` or `BunWulfEducational/Recipes/Item/`. Edit `main.cs`.
+- Do not hand-edit generated files in `BunWulfEducational/Recipes/Item/`. Edit `main.cs`. It no longer generates Librarian skill-book copies, which Kai dropped (COI-5363).
 - Plant files in `BunWulfAgricultural/Plant/` come from `templates/plant.template`.
 
 ## Conventions

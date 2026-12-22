@@ -67,7 +67,6 @@ namespace BunWulfModsPublic
 
     public static class BunWulfEducational
     {
-        private static readonly string TierExtractionPattern = @".*Tier\((\d)\).*";
         private static readonly string RequiresSkillLevelPattern = @"RequiresSkill.*?(\d)";
         private static readonly string RequiresSkillLevelReplacement =
             @"RequiresSkill(typeof(LibrarianSkill), $1";
@@ -75,7 +74,6 @@ namespace BunWulfModsPublic
         private static readonly string SkillExtractionPattern = @"(\w+)LavishResourcesTalent";
         private static readonly string SkillReplacement = "Librarian";
 
-        private static readonly string SkillBookRecipePattern = @"(\w+SkillBookRecipe)";
         private static readonly string ResearchPaperRecipePattern = @"(\w+Research\w+Recipe)";
         private static readonly string RecipeReplacement = "Librarian$1";
 
@@ -98,9 +96,6 @@ namespace BunWulfModsPublic
             @"using Gameplay.Systems.TextLinks;";
         private static readonly string SecondGameplayUsingReplacement =
             @"using Eco.Gameplay.Systems.TextLinks;";
-        private static readonly string ThirdGameplayUsingPattern = @"using Eco.Gameplay.Players;";
-        private static readonly string ThirdGameplayUsingReplacement =
-            "using Eco.Gameplay.Players;\n    using Eco.Mods.TechTree;";
 
         private static readonly string ExperiencePattern =
             @"this.ExperienceOnCraft = \d+(\.\d+f?|f)?";
@@ -111,232 +106,14 @@ namespace BunWulfModsPublic
         private static readonly string LaserPattern =
             @"RecipeVariant.RegisterDefault<LaserRecipe>(DifficultySettingsConfig.EndgameRecipesNormal);";
 
-        // The "" + is for readability, it's a no-op
-        private static readonly string DefaultSkillBookExtractor =
-            "" + @"RegisterDefault<(?!Librarian)(\w+)SkillBookRecipe>";
-        private static readonly string DefaultSkillBookPattern =
-            "" + @"RegisterDefault<$1SkillBookRecipe>";
-        private static readonly string DefaultSkillBookReplacement =
-            "" + "RegisterDefault<Librarian$1SkillBookRecipe>";
-
-        private static readonly string ExpensiveSkillBookExtractor =
-            "" + @"Register<(?!Librarian)(\w+)SkillBookRecipe>";
-        private static readonly string ExpensiveSkillBookPattern =
-            "" + @"Register<$1SkillBookRecipe>";
-        private static readonly string ExpensiveSkillBookReplacement =
-            "" + "Register<Librarian$1SkillBookRecipe>";
-
         public static void Initialize(string? sourcebaseDirectory = null)
         {
             sourcebaseDirectory ??= Directory.GetCurrentDirectory();
             Console.WriteLine(
                 "[BunWulfEducational] Initializing with base directory: " + sourcebaseDirectory
             );
-            WriteTechDirectory(sourcebaseDirectory);
             WriteItemDirectory(sourcebaseDirectory);
             WriteRecipeDirectory(sourcebaseDirectory);
-            WriteDifficultRecipes(sourcebaseDirectory);
-        }
-
-        private static void WriteTechDirectory(string sourcebaseDirectory)
-        {
-            string coreTechDirectory = Path.Combine(
-                sourcebaseDirectory,
-                "Mods",
-                "__core__",
-                "AutoGen",
-                "Tech"
-            );
-            string targetTechDirectory = Path.Combine(
-                Directory.GetCurrentDirectory(),
-                "Mods",
-                "UserCode",
-                "BunWulfEducational",
-                "Recipes",
-                "Tech"
-            );
-
-            Console.WriteLine("[BunWulfEducational] core tech directory: " + coreTechDirectory);
-            Console.WriteLine("[BunWulfEducational] target tech directory: " + targetTechDirectory);
-
-            foreach (string file in Directory.EnumerateFiles(coreTechDirectory))
-            {
-                bool found;
-                string fileName = Path.GetFileName(file);
-                string fileData = File.ReadAllText(file);
-
-                Match tierMatch = Regex.Match(fileData, TierExtractionPattern);
-                if (tierMatch.Success)
-                {
-                    string tier = tierMatch.Groups[1].Value;
-                    int experience = 50 * int.Parse(tier);
-                    fileData = fileData.Replace(
-                        "this.LaborInCalories",
-                        "this.ExperienceOnCraft = "
-                            + experience
-                            + ";\n            this.LaborInCalories"
-                    );
-                }
-
-                fileData = TextProcessing.ExtractThenReplaceRegex(
-                    fileData,
-                    fileName,
-                    TierExtractionPattern,
-                    extractedValue => (int.Parse(extractedValue) + 1).ToString(),
-                    RequiresSkillLevelPattern,
-                    RequiresSkillLevelReplacement
-                );
-
-                // Remove the skill itself so we don't duplicate
-                fileData = TextProcessing.RemovePattern(
-                    fileData,
-                    fileName,
-                    TextProcessing.SkillPattern
-                );
-
-                // Remove the skill book so we don't duplicate
-                fileData = TextProcessing.RemovePattern(
-                    fileData,
-                    fileName,
-                    TextProcessing.SkillBookPattern
-                );
-
-                // Remove the skill scroll so we don't duplicate
-                fileData = TextProcessing.RemovePattern(
-                    fileData,
-                    fileName,
-                    TextProcessing.SkillScrollPattern
-                );
-
-                (fileData, found) = TextProcessing.StaticReplacePattern(
-                    fileData,
-                    fileName,
-                    LaborPattern,
-                    LaborReplacement
-                );
-                if (!found)
-                {
-                    // If the pattern is not found, we likely aren't in a recipe file
-                    // so we skip the file.
-                    continue;
-                }
-
-                (fileData, found) = TextProcessing.StaticReplacePattern(
-                    fileData,
-                    fileName,
-                    NamespacePattern,
-                    NamespaceReplacement
-                );
-                if (!found)
-                {
-                    throw new InvalidOperationException(
-                        $"Namespace pattern not found in {fileName}"
-                    );
-                }
-
-                (fileData, found) = TextProcessing.StaticReplacePattern(
-                    fileData,
-                    fileName,
-                    FirstGameplayUsingPattern,
-                    FirstGameplayUsingReplacement
-                );
-                if (!found)
-                {
-                    throw new InvalidOperationException($"Using pattern not found in {fileName}");
-                }
-
-                fileData = Regex.Replace(
-                    fileData,
-                    SkillBookDescriptionPattern,
-                    DescriptionReplacement
-                );
-
-                fileData = Regex.Replace(fileData, SkillBookRecipePattern, RecipeReplacement);
-
-                string targetFilePath = Path.Combine(targetTechDirectory, fileName);
-                Console.WriteLine("[BunWulfEducational] \twriting " + targetFilePath);
-                _ = Directory.CreateDirectory(targetTechDirectory);
-                File.WriteAllText(targetFilePath, fileData);
-            }
-        }
-
-        private static void WriteDifficultRecipes(string sourcebaseDirectory)
-        {
-            string sourceFilePath = Path.Combine(
-                sourcebaseDirectory,
-                "Mods",
-                "__core__",
-                "Systems",
-                "DifficultyBasedRecipeVariants.cs"
-            );
-            string targetFilePath = Path.Combine(
-                Directory.GetCurrentDirectory(),
-                "Mods",
-                "UserCode",
-                "BunWulfEducational",
-                "Systems",
-                "DifficultyBasedRecipeVariants.cs"
-            );
-            string targetDirectory = Path.GetDirectoryName(targetFilePath);
-
-            Console.WriteLine("[BunWulfEducational] reading: " + sourceFilePath);
-
-            string fileData = File.ReadAllText(sourceFilePath);
-
-
-            while (true)
-            {
-                // keep replacing until the data stops changing
-                string previousFileData = fileData;
-                fileData = TextProcessing.ExtractThenReplaceRegex(
-                    fileData,
-                    sourceFilePath,
-                    DefaultSkillBookExtractor,
-                    extractedValue => extractedValue,
-                    DefaultSkillBookPattern,
-                    DefaultSkillBookReplacement
-                );
-                if (fileData == previousFileData)
-                {
-                    break;
-                }
-            }
-
-            while (true)
-            {
-                // keep replacing until the data stops changing
-                string previousFileData = fileData;
-                fileData = TextProcessing.ExtractThenReplaceRegex(
-                    fileData,
-                    sourceFilePath,
-                    ExpensiveSkillBookExtractor,
-                    extractedValue => extractedValue,
-                    ExpensiveSkillBookPattern,
-                    ExpensiveSkillBookReplacement
-                );
-                if (fileData == previousFileData)
-                {
-                    break;
-                }
-            }
-
-            (fileData, _) = TextProcessing.StaticReplacePattern(
-                fileData,
-                sourceFilePath,
-                NamespacePattern,
-                NamespaceReplacement
-            );
-
-            (fileData, _) = TextProcessing.StaticReplacePattern(
-                fileData,
-                sourceFilePath,
-                ThirdGameplayUsingPattern,
-                ThirdGameplayUsingReplacement
-            );
-
-            Console.WriteLine("[BunWulfEducational] writing " + targetFilePath);
-            _ = Directory.CreateDirectory(targetDirectory);
-            File.WriteAllText(targetFilePath, fileData);
         }
 
         private static void WriteItemDirectory(string sourcebaseDirectory)
@@ -510,7 +287,6 @@ namespace BunWulfModsPublic
         public static readonly string SkillBookPattern = @".*(class \w+SkillBook) .*";
         public static readonly string SkillScrollPattern = @".*(class \w+SkillScroll) .*";
 
-
         public static (string, bool) StaticReplacePattern(
             string recipeData,
             string file,
@@ -557,13 +333,11 @@ namespace BunWulfModsPublic
                 return recipeData;
             }
 
-
             Console.WriteLine(
                 $"[BunWulfEducational]\tInterpolating {extractedValue} into {replacement}"
             );
 
             string replacementInterpolated = replacement.Replace("$1", extractedValue);
-
 
             string patternInterpolated = pattern.Replace("$1", extractedValue);
 

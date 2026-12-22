@@ -41,7 +41,7 @@ just push-asset <ModName>
 
 ## Safety
 
-Do not hand-edit generated files in `BunWulfEducational/Recipes/Tech/` or `BunWulfEducational/Recipes/Item/`. Edit `main.cs`. Plant files in `BunWulfAgricultural/Plant/` come from `templates/plant.template`. Keep vendor source out of public artifacts.
+Do not hand-edit generated files in `BunWulfEducational/Recipes/Item/`. Edit `main.cs`. Plant files in `BunWulfAgricultural/Plant/` come from `templates/plant.template`. Keep vendor source out of public artifacts.
 
 ## Cross-repo contracts
 
