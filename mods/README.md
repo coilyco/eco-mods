@@ -9,7 +9,7 @@ A collection of public C# gameplay mods for [Eco](https://play.eco/), Strange Lo
 The mods fall into a few clusters. The **BunWulf** family (Agricultural,
 Biochemical, Educational, HardwareCo) adds extended farming and crop variety,
 a plant-based Biochemist profession as an alternative to petrochemical oil, a
-Librarian profession that can craft skill books across every discipline, and a
+Librarian profession that can craft research papers across every discipline, and a
 handful of specialty hardware items. Standalone mods include
 **DirectCarbonCapture** (late-game atmospheric CO2 mitigation), **EcoNil**
 (weather and moisture mechanics), **MinesQuarries** (infinite but expensive
