@@ -48,7 +48,7 @@ namespace Eco.Mods.LaborBoard
                     var skills = order.Recipe.RequiredSkills ?? Array.Empty<RequiresSkillAttribute>();
                     var need = skills.Length == 0 ? "no skill" : string.Join(", ", skills.Select(s =>
                         $"{s.SkillItem?.DisplayName.NotTranslated ?? s.SkillType.Name} {s.Level}{(s.IsMet(user) ? "" : " (you lack it)")}"));
-                    rows.Add((dist, $"{order.Recipe.DisplayName.NotTranslated} at {obj.Name}, owner {order.Owner?.Name ?? "none"}, " +
+                    rows.Add((dist, $"{Trim(order.Recipe.DisplayName.NotTranslated)} at {obj.Name}, owner {order.Owner?.Name ?? "none"}, " +
                         $"{left:0} labour left, needs {need}, {dist:0}m away{NearTown(obj.Position, towns)}"));
                 }
             }
@@ -124,6 +124,8 @@ namespace Eco.Mods.LaborBoard
             return all.FirstOrDefault(s => Like(s, (a, b) => a == b || a == b + "skill"))
                 ?? all.FirstOrDefault(s => Like(s, (a, b) => a.StartsWith(b)));
         }
+
+        static string Trim(string recipe) => recipe.EndsWith(" Recipe") ? recipe[..^7] : recipe;
 
         static string OrNone(this string s) => s.Length == 0 ? "no specialties yet" : s;
 
