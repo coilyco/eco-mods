@@ -1,6 +1,6 @@
 # Features
 
-Baseline of `eco-mods-public`: nine mods under `Mods/UserCode/` plus codegen and packaging tooling,
+Baseline of `eco-mods-public`: ten mods under `Mods/UserCode/` plus codegen and packaging tooling,
 targeting `Eco.ReferenceAssemblies` v0.13.0-beta (Cycle 13).
 
 ## BunWulf family
@@ -16,16 +16,16 @@ targeting `Eco.ReferenceAssemblies` v0.13.0-beta (Cycle 13).
 
 ## Standalone mods
 
-- **DirectCarbonCapture** - late-game CO2 mitigation scaling against world pollution. Source is fully
-  commented out, so treat it as dormant.
+- **DirectCarbonCapture** - late-game CO2 mitigation against world pollution, dormant (source commented out).
 - **EcoNil** - a **Cloud Seeder** and **Dehydrator** reading and adjusting soil moisture and rainfall
   within a radius, on an hourly tick, and a **Soil Desalinator** that lowers the salt layers within a radius
   while powered and fed Salt Filter Cartridges (no Unity model yet, COI-4372).
 - **MinesQuarries** - infinite-but-expensive extraction built around vertical integration,
   profit-negative without downstream processing. Five ore mines run to exhaustion, four quarries need a
   matching cliff face, three pit types remain specced but unbuilt.
-- **ShopBoat** - a mobile shop combining boat, store, public storage, movable property link, fuel
-  supply, tailings, and auth.
+- **LaborBoard** - read-only `/labor` (open work orders needing labour, nearest first, skill levels shown)
+  and `/towns [specialty]` (towns with their citizens' specialties, or who has and lacks one).
+- **ShopBoat** - a mobile shop: boat, store, public storage, property link, fuel, tailings and auth.
 - **WorldCounter** - a **Bookkeeping Desk** walking blocks in a radius and reporting counts.
 
 ## Tooling and design
