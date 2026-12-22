@@ -53,6 +53,7 @@ namespace BunWulfBioChemical
         public override AdditiveStrategy AddStrategy => AdditiveStrategy;
         public override int MaxLevel => 7;
         public override int Tier => 4;
+        public override int SpecialtyCost => 4;
     }
 
     [Serialized]
