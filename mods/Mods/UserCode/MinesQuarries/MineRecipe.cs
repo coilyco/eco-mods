@@ -116,7 +116,7 @@ namespace MinesQuarries
                 ingredients: new List<IngredientElement>
                 {
                     new(typeof(IronPickaxeItem), 1, staticIngredient: true),
-                    new(typeof(WoodenElevatorItem), 1, staticIngredient: true),
+                    new(typeof(WoodenElevatorItem), 2, staticIngredient: true),
                 },
                 items: new List<CraftingElement> { new CraftingElement<CoalMineItem>() }
             );
