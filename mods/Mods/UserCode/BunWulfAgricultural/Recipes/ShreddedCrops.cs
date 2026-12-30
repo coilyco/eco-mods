@@ -20,7 +20,7 @@ namespace BunWulfAgricultural
                 {
                     new("Vegetable", 1, typeof(FarmingSkill)),
                 },
-                items: new List<CraftingElement> { new CraftingElement<PlantFibersItem>(5) }
+                items: new List<CraftingElement> { new CraftingElement<PlantFibersItem>(9) }
             );
             Recipes = new List<Recipe> { recipe };
             ExperienceOnCraft = 0.1f;
