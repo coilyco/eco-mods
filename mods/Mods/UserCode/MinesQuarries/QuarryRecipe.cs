@@ -49,7 +49,7 @@ namespace MinesQuarries
                 ingredients: new List<IngredientElement>
                 {
                     new(typeof(IronPickaxeItem), 1, staticIngredient: true),
-                    new("MortaredStone", 400, typeof(MiningSkill)),
+                    new("MortaredStone", 150, typeof(MiningSkill)),
                 },
                 items: new List<CraftingElement> { new CraftingElement<LimestoneQuarryItem>() }
             );
