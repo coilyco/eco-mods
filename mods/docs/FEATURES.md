@@ -23,7 +23,7 @@ targeting `Eco.ReferenceAssemblies` v0.13.0-beta (Cycle 13).
 - **MinesQuarries** - infinite-but-expensive extraction built around vertical integration,
   profit-negative without downstream processing. Five ore mines run to exhaustion, four quarries need a
   matching cliff face, three pit types remain specced but unbuilt.
-- **LaborBoard** - read-only `/labor` (open work orders needing labour, nearest first, skill levels shown)
+- **LaborBoard** - read-only `/labor` (open work orders needing labour, nearest first, skill levels shown) and `/towns`, plus the `/labor` list as a Labor Board tab on the Contract Board
   and `/towns [specialty]` (towns with their citizens' specialties, or who has and lacks one).
 - **ShopBoat** - a mobile shop: boat, store, public storage, property link, fuel, tailings and auth.
 - **WorldCounter** - a **Bookkeeping Desk** walking blocks in a radius and reporting counts.
