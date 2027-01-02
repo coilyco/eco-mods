@@ -39,7 +39,7 @@ namespace BunWulfBioChemical
                 },
                 items: new List<CraftingElement>
                 {
-                    new CraftingElement<NylonItem>(9),
+                    new CraftingElement<NylonItem>(18),
                     // sold @ 50% profit = 6 / 18 = 0.33 per nylon
                     // sold @ 0%  profit = 4 / 18 = 0.22 per nylon
                 }
